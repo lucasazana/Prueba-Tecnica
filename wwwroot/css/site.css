@@ -1,0 +1,360 @@
+/* estilos base */
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 16px; }
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ─── login: input-group ─── */
+
+.login-input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    background: #fff;
+    transition: border-color 0.15s;
+}
+
+.login-input-group:focus-within {
+    border-color: #86b7fe;
+}
+
+.login-input-group.input-error,
+.login-input-group.input-error:focus-within {
+    border-color: #dc3545;
+}
+
+.login-input-group .input-icon {
+    padding: 0 0.65rem;
+    color: #6c757d;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.login-input-group input {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    flex: 1;
+    padding: 0.375rem 0.5rem;
+    font-size: 1rem;
+}
+
+.login-input-group .btn-eye {
+    border: none;
+    background: transparent;
+    padding: 0 0.65rem;
+    color: #6c757d;
+    cursor: pointer;
+}
+
+/* ─── header ─── */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-logo {
+    height: 42px;
+    object-fit: contain;
+}
+
+@media (max-width: 575px) {
+    .header-logo {
+        height: 32px;
+        max-width: 150px;
+    }
+}
+
+.header-help-btn {
+    pointer-events: none;
+}
+
+/* ─── sidebar ─── */
+
+.sidebar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+}
+
+.sidebar-btn:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* ─── perfil: tabs ─── */
+
+.profile-tab {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #6c757d;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.profile-tab.active {
+    color: #dc3545;
+    border-bottom-color: #dc3545;
+    font-weight: 600;
+}
+
+.profile-tab.flex-fill {
+    text-align: center;
+}
+
+.profile-tab:hover {
+    color: #dc3545;
+}
+
+/* ─── perfil: etiqueta ─── */
+
+.profile-field-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+/* ─── perfil: campos ─── */
+
+.profile-field-readonly,
+.profile-field-editable,
+.profile-field-editable-always,
+.profile-field-select {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #212529;
+    outline: none;
+}
+
+/* solo lectura */
+.profile-field-readonly {
+    width: 100%;
+    background: #f8f9fa;
+    padding: 7px 12px;
+    cursor: default;
+}
+
+/* contenedor con boton lapiz */
+.profile-field-editable-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #f8f9fa;
+    overflow: hidden;
+}
+
+.profile-field-editable-wrap:focus-within {
+    border-color: #86b7fe;
+    background: #fff;
+}
+
+/* input dentro del contenedor */
+.profile-field-editable {
+    flex: 1;
+    border: none !important;
+    background: transparent;
+    padding: 7px 12px;
+}
+
+.profile-field-editable:not([readonly]) {
+    background: #fff;
+}
+
+/* boton lapiz */
+.profile-edit-btn {
+    border: none;
+    background: transparent;
+    padding: 0 10px;
+    color: #6c757d;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: color 0.15s;
+}
+
+.profile-edit-btn:hover {
+    color: #dc3545;
+}
+
+/* siempre editable */
+.profile-field-editable-always {
+    width: 100%;
+    background: #fff;
+    padding: 7px 12px;
+}
+
+.profile-field-editable-always:focus {
+    border-color: #86b7fe;
+    box-shadow: none;
+}
+
+/* dropdown de tipo de telefono */
+.profile-field-select {
+    background: #fff;
+    padding: 7px 8px;
+    min-width: 90px;
+    cursor: pointer;
+}
+
+.profile-field-select:focus {
+    border-color: #86b7fe;
+    box-shadow: none;
+}
+
+/* ─── login: selector DNI/CE ─── */
+
+.doc-type-btn {
+    border: none;
+    border-radius: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.doc-type-active,
+.doc-type-active:hover {
+    background-color: #6c757d !important;
+    color: #fff !important;
+}
+
+.doc-type-inactive {
+    background-color: #fff;
+    color: #6c757d !important;
+}
+
+.doc-type-inactive:hover {
+    background-color: #f5f5f5;
+}
+
+/* ─── login: boton ingresar ─── */
+
+.btn-login {
+    background-color: #6c8ebf;
+    border-color: #6c8ebf;
+}
+
+.btn-login:hover {
+    background-color: #5a7aad;
+    border-color: #5a7aad;
+}
+
+/* ─── modal de timeout ─── */
+
+.session-timeout-footer {
+    background-color: #f0f0f0;
+}
+
+.btn-extend-session {
+    background-color: #c8961e;
+    border-color: #c8961e;
+    white-space: nowrap;
+}
+
+.btn-extend-session:hover {
+    background-color: #b5841a;
+    border-color: #b5841a;
+}
+
+/* ─── elementos sin accion ─── */
+
+.non-clickable {
+    cursor: default;
+    user-select: none;
+}
+
+.non-clickable:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* ─── fondos ─── */
+
+body.app-page {
+    background-color: #f0f0f0;
+}
+
+body.login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.login-bg {
+    background-color: #f0f0f0;
+    background-image: url("/images/bg-login.png");
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: cover;
+    flex: 1;
+}
+
+/* ─── footer ─── */
+
+.login-footer {
+    background: #f0f0f0;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 16px 10px 0;
+    flex-wrap: wrap;
+}
+
+.login-footer-sections {
+    display: flex;
+    align-items: stretch;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    gap: 2px;
+    background: #d0d0d0;
+}
+
+.footer-escudo {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    background: #f0f0f0;
+    margin: 0;
+}
+
+.footer-escudo img {
+    height: 36px;
+}
+
+/* columnas del footer */
+.footer-col {
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 14px;
+    width: 130px;
+}
+
+.footer-col--pcm   { background: #4a4a4a; }
+.footer-col--ceplan { background: #6c757d; }
