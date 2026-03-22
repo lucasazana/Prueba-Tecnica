@@ -1,0 +1,137 @@
+<!-- login -->
+@model PruebaUpscale.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+    Layout = "_LayoutLogin";
+}
+
+<!-- toast de sesion expirada -->
+@if (ViewBag.SessionExpired == true)
+{
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;">
+        <div id="sessionExpiredToast" class="toast show align-items-center border-0 shadow"
+             style="background:#e8f0fe; min-width:320px;" role="alert">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle-fill text-primary"></i>
+                    <span class="small">Su sesión ha expirado debido a inactividad. Por favor, inicie sesión nuevamente.</span>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="login-bg d-flex flex-column align-items-center justify-content-center py-5 flex-grow-1">
+
+    <!-- panel principal -->
+    <div class="card border-0 shadow-sm mb-3" style="width:100%; max-width:400px; background:rgba(255,255,255,0.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);">
+        <div class="card-body p-4">
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="DocumentType" id="documentTypeInput" />
+
+                <!-- selector DNI / CE -->
+                <div class="d-flex mb-4 rounded border bg-white overflow-hidden" style="height:38px;">
+                    <button type="button" id="btnDni"
+                            class="btn btn-sm flex-fill fw-semibold doc-type-btn @(Model.DocumentType == "DNI" ? "doc-type-active" : "doc-type-inactive")"
+                            onclick="selectDocType('DNI')">
+                        DNI
+                    </button>
+                    <button type="button" id="btnCe"
+                            class="btn btn-sm flex-fill fw-semibold doc-type-btn @(Model.DocumentType == "CE" ? "doc-type-active" : "doc-type-inactive")"
+                            onclick="selectDocType('CE')">
+                        CE
+                    </button>
+                </div>
+
+                <!-- campo usuario -->
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Usuario</label>
+                    <div class="login-input-group @(ViewData.ModelState["DocumentNumber"]?.Errors.Count > 0 ? "input-error" : "")">
+                        <span class="input-icon"><i class="bi bi-person"></i></span>
+                        <input asp-for="DocumentNumber" placeholder="Ingresar usuario" />
+                    </div>
+                    @if (ViewData.ModelState["DocumentNumber"]?.Errors.Count > 0)
+                    {
+                        <div class="text-danger small mt-1">
+                            <i class="bi bi-exclamation-circle me-1"></i>
+                            @ViewData.ModelState["DocumentNumber"]!.Errors[0].ErrorMessage
+                        </div>
+                    }
+                </div>
+
+                <!-- campo contraseña con toggle de visibilidad -->
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Contraseña</label>
+                    <div class="login-input-group @(ViewData.ModelState["Password"]?.Errors.Count > 0 ? "input-error" : "")">
+                        <span class="input-icon"><i class="bi bi-lock"></i></span>
+                        <input asp-for="Password" type="password" id="passwordInput" placeholder="Ingresar contraseña" />
+                        <button type="button" class="btn-eye" onclick="togglePassword()" tabindex="-1">
+                            <i class="bi bi-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                    @if (ViewData.ModelState["Password"]?.Errors.Count > 0)
+                    {
+                        <div class="text-danger small mt-1">
+                            <i class="bi bi-exclamation-circle me-1"></i>
+                            @ViewData.ModelState["Password"]!.Errors[0].ErrorMessage
+                        </div>
+                    }
+                </div>
+
+                <!-- link visual sin funcionalidad -->
+                <div class="mb-4">
+                    <span class="small text-primary non-clickable">¿Olvidó su contraseña?</span>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-login fw-semibold text-white">
+                        Ingresar
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- panel de soporte -->
+    <div class="card border-0 shadow-sm" style="width:100%; max-width:400px; background:rgba(255,255,255,0.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);">
+        <div class="card-body py-3 px-4 d-flex align-items-center gap-3">
+            <i class="bi bi-headphones text-primary fs-2"></i>
+            <span class="small text-muted">
+                ¿Necesita ayuda?,
+                <span class="text-primary non-clickable">contacte con el área de soporte.</span>
+            </span>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script>
+        // cambia entre DNI y CE
+        function selectDocType(type) {
+            document.getElementById('documentTypeInput').value = type;
+            document.querySelectorAll('.doc-type-btn').forEach(btn => {
+                btn.classList.remove('doc-type-active');
+                btn.classList.add('doc-type-inactive');
+            });
+            const selected = type === 'DNI'
+                ? document.getElementById('btnDni')
+                : document.getElementById('btnCe');
+            selected.classList.remove('doc-type-inactive');
+            selected.classList.add('doc-type-active');
+        }
+
+        // muestra y oculta la contraseña
+        function togglePassword() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.getElementById('eyeIcon');
+            input.type = input.type === 'password' ? 'text' : 'password';
+            icon.className = input.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+        }
+    </script>
+}
