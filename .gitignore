@@ -1,0 +1,32 @@
+# configuracion local con credenciales (usar appsettings.example.json como base)
+appsettings.json
+
+# build output
+bin/
+obj/
+
+# user-specific files
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# runtime & logs
+*.log
+*.tmp
+
+# publish output
+publish/
+out/
+
+# linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# os
+.DS_Store
+Thumbs.db
